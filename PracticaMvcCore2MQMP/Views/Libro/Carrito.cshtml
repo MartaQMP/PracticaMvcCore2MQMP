@@ -1,0 +1,44 @@
+﻿@model List<Libros>
+
+<h1>Carrito</h1>
+<hr />
+<form></form>
+<button>Finalizar Compra</button>
+<hr />
+@if (Model != null)
+{
+    <div class="row row-cols-4 g-4">
+        @foreach (Libros libros in Model)
+        {
+            <div class="col">
+                    <div class="card h-100 shadow-sm border-0">
+
+                        <div style="height: 350px; overflow: hidden;">
+                            <img src="~/images/@libros.Portada"
+                                 class="card-img-top w-100 h-100"
+                                 style="object-fit: cover;"
+                                 alt="@libros.Titulo">
+                        </div>
+
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title text-center" style="font-size: 0.9rem;">
+                                @libros.Titulo
+                            </h6>
+
+                            <div class="mt-auto">
+                                <a asp-controller="Libro"
+                                   asp-action="Carrito"
+                                   asp-route-idEliminar="@libros.IdLibro"
+                                   class="btn btn-sm btn-outline-dark w-100">
+                                   Quitar del carrito
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        }
+    </div>
+}
+<hr />
+<p>Total:  @ViewBag.Total €</p>
+<hr />

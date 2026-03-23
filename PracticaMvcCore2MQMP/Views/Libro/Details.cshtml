@@ -1,0 +1,23 @@
+﻿@model Libros
+
+<div class="container my-5">
+    <div class="row align-items-center mb-4">
+        <div class="col-md-4 text-center">
+            <img src="~/images/@Model.Portada" alt="Portada del libro" class="img-fluid rounded shadow-sm">
+        </div>
+
+        <div class="col-md-8">
+            <h1 class="display-4 fw-bold">@Model.Titulo</h1>
+            <p class="lead mb-2">@Model.Autor</p>
+            <p class="text-muted mb-3">Editorial: @Model.Editorial</p>
+            <p class="fs-5 fw-bold">Precio: @Model.Precio</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <h2 class="fs-4 fw-semibold mb-3">Sinopsis</h2>
+            <p class="text-justify">@Model.Resumen</p>
+        </div>
+    </div>
+</div>

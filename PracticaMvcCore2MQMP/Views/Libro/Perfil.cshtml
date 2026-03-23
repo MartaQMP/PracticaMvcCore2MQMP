@@ -1,0 +1,16 @@
+﻿@model Usuarios
+
+<div class="container my-5">
+    <div class="row align-items-center mb-4">
+        <div class="col-md-4 text-center">
+            <img src="~/images/@Model.Foto" alt="Portada del libro" class="img-fluid rounded shadow-sm">
+        </div>
+
+        <div class="col-md-8">
+            <h1 class="display-4 fw-bold">Username: @Model.Nombre</h1>
+            <p class="lead mb-2">Nombre: @Model.Nombre</p>
+            <p class="text-muted mb-3">Apellido: @Model.Apellido</p>
+            <p class="fs-5 fw-bold">Email: @Model.Email</p>
+        </div>
+    </div>
+</div>
