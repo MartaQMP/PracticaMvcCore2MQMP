@@ -7,7 +7,7 @@
 else
 {
     <li class="nav-item">
-        <a class="nav-link text-light" asp-controller="Libro" asp-action="Perfil">Hola, @Context.User.Identity.Name</a>
+        <a class="nav-link text-light" asp-controller="Libro" asp-action="Perfil"><img src="~/images/@Context.User.FindFirst("IMAGEN").Value" style="width: 50px" class="rounded-circle" />Hola, @Context.User.Identity.Name</a>
     </li>
     <li class="nav-item">
         <a class="nav-link text-light" asp-controller="Managed" asp-action="LogOut">Cerrar Sesion</a>

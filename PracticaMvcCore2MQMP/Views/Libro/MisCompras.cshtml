@@ -1,0 +1,30 @@
+﻿@model List<VistaPedidos>
+
+<h1>Mis compras</h1>
+<hr />
+@if (Model != null)
+{
+    <table class="table table-striped" style="text-align: center; margin: auto; width: 70%">
+        <thead>
+            <tr>
+                <th>ID Pedido</th>
+                <th>Imagen</th>
+                <th>Titulo</th>
+                <th>Fecha</th>
+                <th>Precio</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.IdVista</td>
+                    <td><img src="~/images/@item.Portada" style="width:150px"/></td>
+                    <td>@item.Titulo</td>
+                    <td>@item.Fecha</td>
+                    <td>@item.Precio</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

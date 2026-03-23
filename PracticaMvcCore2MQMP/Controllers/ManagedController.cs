@@ -38,14 +38,6 @@ namespace PracticaMvcCore2MQMP.Controllers
                 await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
                 string controller = TempData["controller"].ToString();
                 string action = TempData["action"].ToString();
-                Console.WriteLine("------------------------------");
-                Console.WriteLine("------------------------------");
-                Console.WriteLine("------------------------------");
-                Console.WriteLine("CONTROLLER: " + controller);
-                Console.WriteLine("ACTION: " + action);
-                Console.WriteLine("------------------------------");
-                Console.WriteLine("------------------------------");
-                Console.WriteLine("------------------------------");
                 if (TempData["id"] != null)
                 {
                     string id = TempData["id"].ToString();

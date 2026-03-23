@@ -40,16 +40,17 @@ namespace PracticaMvcCore2MQMP.Repositories
 
         public async Task InsertarPedidoAsync(int idUsuario, List<int> idsLibros)
         {
-            int idFactura = this.context.Pedidos.Max(p => p.IdFactura);
+            int idFactura = this.context.Pedidos.Max(p => p.IdFactura) + 1;
             foreach(int id in idsLibros)
             {
-                int idPedido = this.context.Pedidos.Max(p => p.IdPedido);
+                int idPedido = this.context.Pedidos.Max(p => p.IdPedido) + 1;
                 int cantidad = 1;
                 DateTime fecha = DateTime.Now;
                 Pedido pedido = new Pedido
                 {
                     IdPedido = idPedido,
                     IdFactura = idFactura,
+                    Fecha = fecha,
                     IdUsuario = idUsuario,
                     Cantidad = cantidad,
                     IdLibro = id
@@ -57,6 +58,11 @@ namespace PracticaMvcCore2MQMP.Repositories
                 this.context.Pedidos.Add(pedido);
             }
             await this.context.SaveChangesAsync();
+        }
+
+        public async Task<List<VistaPedidos>> GetVistaPedidosUsuarioAsync(int idUsuario)
+        {
+            return await this.context.VistaPedidos.Where(v => (int)v.IdUsuario == (int)idUsuario).ToListAsync();
         }
 
         public async Task<Usuarios> LogInUsuarioAsync(string username, string password)

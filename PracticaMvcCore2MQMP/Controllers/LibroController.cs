@@ -98,6 +98,15 @@ namespace PracticaMvcCore2MQMP.Controllers
         }
         #endregion
 
+        #region MIS COMPRAS
+        public async Task<IActionResult> MisCompras()
+        {
+            int idUsuario = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            List<VistaPedidos> pedidos = await this.repo.GetVistaPedidosUsuarioAsync(idUsuario);
+            return View(pedidos);
+        }
+        #endregion
+
         #region USUARIO
         [AuthorizeUsuarios]
         public async Task<IActionResult> Perfil()
